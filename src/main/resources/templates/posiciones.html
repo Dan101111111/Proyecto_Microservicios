@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla de Posiciones - SportsHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav>
+        <a th:href="@{/}" class="logo-link">
+            <div class="logo">SportsHub</div>
+        </a>
+        <div class="nav-links">
+            <a th:href="@{/registro}">
+                <i data-lucide="plus-circle" style="width: 18px; height: 18px;"></i> Registrar Partido
+            </a>
+            <a th:href="@{/encuentros}">
+                <i data-lucide="history" style="width: 18px; height: 18px;"></i> Encuentros
+            </a>
+            <a th:href="@{/posiciones}" style="color: #818cf8;">
+                <i data-lucide="list-ordered" style="width: 18px; height: 18px;"></i> Posiciones
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>Tabla de Posiciones</h2>
+                
+                <form th:action="@{/posiciones}" method="get" class="filters">
+                    <select name="deporte" onchange="this.form.submit()" style="width: auto;">
+                        <option th:each="dep : ${deportes}" 
+                                th:value="${dep}" 
+                                th:text="${dep}"
+                                th:selected="${dep == deporteSeleccionado}"></option>
+                    </select>
+                </form>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Equipo</th>
+                            <th>Pts</th>
+                            <th>PJ</th>
+                            <th>PG</th>
+                            <th>PE</th>
+                            <th>PP</th>
+                            <th>GF</th>
+                            <th>GC</th>
+                            <th>DIF</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:if="${posiciones.empty}">
+                            <td colspan="10" style="text-align: center; color: var(--text-muted); padding: 3rem;">
+                                No hay resultados registrados para este deporte.
+                            </td>
+                        </tr>
+                        <tr th:each="pos, stat : ${posiciones}">
+                            <td th:text="${stat.count}" style="font-weight: 700; color: var(--primary);">1</td>
+                            <td th:text="${pos.equipo.nombre}" style="font-weight: 500;">Equipo</td>
+                            <td th:text="${pos.puntos}" style="font-weight: 700; color: #34d399;">0</td>
+                            <td th:text="${pos.partidosJugados}">0</td>
+                            <td th:text="${pos.partidosGanados}">0</td>
+                            <td th:text="${pos.partidosEmpatados}">0</td>
+                            <td th:text="${pos.partidosPerdidos}">0</td>
+                            <td th:text="${pos.golesFavor}">0</td>
+                            <td th:text="${pos.golesContra}">0</td>
+                            <td th:text="${pos.diferenciaGoles}">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

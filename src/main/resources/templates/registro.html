@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Partido - SportsHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav>
+        <a th:href="@{/}" class="logo-link">
+            <div class="logo">SportsHub</div>
+        </a>
+        <div class="nav-links">
+            <a th:href="@{/registro}" style="color: #818cf8;">
+                <i data-lucide="plus-circle" style="width: 18px; height: 18px;"></i> Registrar Partido
+            </a>
+            <a th:href="@{/encuentros}">
+                <i data-lucide="history" style="width: 18px; height: 18px;"></i> Encuentros
+            </a>
+            <a th:href="@{/posiciones}">
+                <i data-lucide="list-ordered" style="width: 18px; height: 18px;"></i> Posiciones
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="glass-card" style="max-width: 600px; margin: 0 auto;">
+            <h2>Registrar Nuevo Encuentro</h2>
+            
+            <div th:if="${param.exito}" class="alert">
+                ¡Encuentro registrado exitosamente!
+            </div>
+            
+            <div th:if="${param.error}" class="alert alert-error">
+                Error: El equipo local no puede ser igual al visitante.
+            </div>
+
+            <form th:action="@{/registro}" th:object="${encuentro}" method="post">
+                <div class="form-group">
+                    <label for="deporte">Deporte</label>
+                    <select id="deporte" th:field="*{deporte}" required>
+                        <option th:each="dep : ${deportes}" 
+                                th:value="${dep}" 
+                                th:text="${dep}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha">Fecha del Encuentro</label>
+                    <input type="date" id="fecha" th:field="*{fecha}" required>
+                </div>
+
+                <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+                    <div style="flex: 1;">
+                        <div class="form-group">
+                            <label for="local">Equipo Local</label>
+                            <select id="local" th:field="*{local}" required>
+                                <option value="">Seleccione equipo...</option>
+                                <option th:each="equipo : ${equipos}" 
+                                        th:value="${equipo.id}" 
+                                        th:text="${equipo.nombre}"
+                                        th:attr="data-deporte=${equipo.deporte}"></option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="golesLocal">Anotaciones (Goles/Pts)</label>
+                            <input type="number" id="golesLocal" th:field="*{golesLocal}" min="0" required>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; font-weight: 700; color: var(--text-muted);">
+                        VS
+                    </div>
+
+                    <div style="flex: 1;">
+                        <div class="form-group">
+                            <label for="visitante">Equipo Visitante</label>
+                            <select id="visitante" th:field="*{visitante}" required>
+                                <option value="">Seleccione equipo...</option>
+                                <option th:each="equipo : ${equipos}" 
+                                        th:value="${equipo.id}" 
+                                        th:text="${equipo.nombre}"
+                                        th:attr="data-deporte=${equipo.deporte}"></option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="golesVisitante">Anotaciones (Goles/Pts)</label>
+                            <input type="number" id="golesVisitante" th:field="*{golesVisitante}" min="0" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Guardar Resultado</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const deporteSelect = document.getElementById('deporte');
+            const localSelect = document.getElementById('local');
+            const visitanteSelect = document.getElementById('visitante');
+
+            function filterEquipos() {
+                const selectedDeporte = deporteSelect.value;
+                
+                [localSelect, visitanteSelect].forEach(select => {
+                    const options = select.querySelectorAll('option');
+                    let firstVisible = false;
+                    
+                    options.forEach(option => {
+                        if (option.value === "") {
+                            option.selected = true; // Reset selection
+                            return;
+                        }
+                        
+                        if (option.getAttribute('data-deporte') === selectedDeporte) {
+                            option.style.display = '';
+                            option.disabled = false;
+                        } else {
+                            option.style.display = 'none';
+                            option.disabled = true;
+                        }
+                    });
+                });
+            }
+
+            deporteSelect.addEventListener('change', filterEquipos);
+            
+            // Inicializar filtro al cargar la página
+            filterEquipos();
+        });
+        lucide.createIcons();
+    </script>
+</body>
+</html>

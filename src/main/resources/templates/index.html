@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportsHub - Sistema de Resultados</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav>
+        <a th:href="@{/}" class="logo-link">
+            <div class="logo">SportsHub</div>
+        </a>
+        <div class="nav-links">
+            <a th:href="@{/registro}">
+                <i data-lucide="plus-circle" style="width: 18px; height: 18px;"></i> Registrar Partido
+            </a>
+            <a th:href="@{/encuentros}">
+                <i data-lucide="history" style="width: 18px; height: 18px;"></i> Encuentros
+            </a>
+            <a th:href="@{/posiciones}">
+                <i data-lucide="list-ordered" style="width: 18px; height: 18px;"></i> Posiciones
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <div style="text-align: center; padding: 4rem 2rem 2rem 2rem; max-width: 800px; margin: 0 auto; animation: fadeIn 0.5s ease-out;">
+            <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
+                <div style="background: rgba(79, 70, 229, 0.1); padding: 1rem; border-radius: 50%; border: 1px solid rgba(79, 70, 229, 0.3);">
+                    <i data-lucide="trophy" style="width: 48px; height: 48px; color: var(--primary);"></i>
+                </div>
+            </div>
+            
+            <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2;">
+                Gestión Deportiva<br>Simplificada
+            </h1>
+            <p style="color: var(--text-muted); font-size: 1.25rem; margin-bottom: 3rem; line-height: 1.6;">
+                La plataforma definitiva para llevar el control de tus ligas y torneos. Registra partidos y consulta tablas de posiciones dinámicas en segundos.
+            </p>
+            
+            <div style="display: flex; justify-content: center; gap: 1.5rem;">
+                <a th:href="@{/registro}" class="btn" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;">
+                    <i data-lucide="play"></i> Comenzar Ahora
+                </a>
+                <a th:href="@{/posiciones}" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;">
+                    <i data-lucide="bar-chart-2"></i> Ver Estadísticas
+                </a>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-lucide="activity" style="width: 40px; height: 40px;"></i>
+                </div>
+                <h3>Resultados en Vivo</h3>
+                <p style="color: var(--text-muted); margin-top: 0.75rem; font-size: 0.95rem;">
+                    Registra los marcadores de tus encuentros al instante con una interfaz rápida e intuitiva.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-lucide="medal" style="width: 40px; height: 40px;"></i>
+                </div>
+                <h3>Tablas Automáticas</h3>
+                <p style="color: var(--text-muted); margin-top: 0.75rem; font-size: 0.95rem;">
+                    Las posiciones, puntos y diferencias de goles se calculan solas inmediatamente.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-lucide="layers" style="width: 40px; height: 40px;"></i>
+                </div>
+                <h3>Múltiples Disciplinas</h3>
+                <p style="color: var(--text-muted); margin-top: 0.75rem; font-size: 0.95rem;">
+                    Soporte completo para Fútbol, Básquet y Vóley con reglas de puntuación específicas.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Encuentros - SportsHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav>
+        <a th:href="@{/}" class="logo-link">
+            <div class="logo">SportsHub</div>
+        </a>
+        <div class="nav-links">
+            <a th:href="@{/registro}">
+                <i data-lucide="plus-circle" style="width: 18px; height: 18px;"></i> Registrar Partido
+            </a>
+            <a th:href="@{/encuentros}" style="color: #818cf8;">
+                <i data-lucide="history" style="width: 18px; height: 18px;"></i> Encuentros
+            </a>
+            <a th:href="@{/posiciones}">
+                <i data-lucide="list-ordered" style="width: 18px; height: 18px;"></i> Posiciones
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>Historial de Encuentros</h2>
+                
+                <form th:action="@{/encuentros}" method="get" class="filters">
+                    <select name="deporte" onchange="this.form.submit()" style="width: auto;">
+                        <option value="">Todas las disciplinas</option>
+                        <option th:each="dep : ${deportes}" 
+                                th:value="${dep}" 
+                                th:text="${dep}"
+                                th:selected="${dep == deporteSeleccionado}"></option>
+                    </select>
+                </form>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Disciplina</th>
+                            <th style="text-align: right;">Local</th>
+                            <th style="text-align: center;">Resultado</th>
+                            <th>Visitante</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:if="${encuentros.empty}">
+                            <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 3rem;">
+                                No hay encuentros registrados con los filtros actuales.
+                            </td>
+                        </tr>
+                        <tr th:each="enc : ${encuentros}">
+                            <td th:text="${enc.fecha}" style="color: var(--text-muted);">2023-10-25</td>
+                            <td>
+                                <span style="background: rgba(79, 70, 229, 0.2); color: #818cf8; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;" th:text="${enc.deporte}">FUTBOL</span>
+                            </td>
+                            <td th:text="${enc.local.nombre}" style="text-align: right; font-weight: 500;">Local</td>
+                            <td style="text-align: center; font-weight: 700; color: var(--text-light);">
+                                <span th:text="${enc.golesLocal}">0</span> - <span th:text="${enc.golesVisitante}">0</span>
+                            </td>
+                            <td th:text="${enc.visitante.nombre}" style="font-weight: 500;">Visitante</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
