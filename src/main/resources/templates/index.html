@@ -4,86 +4,189 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SportsHub - Sistema de Resultados</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body>
-    <nav>
-        <a th:href="@{/}" class="logo-link">
-            <div class="logo">SportsHub</div>
-        </a>
-        <div class="nav-links">
-            <a th:href="@{/registro}">
-                <i data-lucide="plus-circle" style="width: 18px; height: 18px;"></i> Registrar Partido
+<body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sport-navbar sticky-top shadow-sm">
+        <div class="container">
+            <a th:href="@{/}" class="navbar-brand d-flex align-items-center gap-2 logo-brand">
+                <i data-lucide="activity" class="text-primary-accent"></i>
+                <span class="fw-bolder">SportsHub</span>
             </a>
-            <a th:href="@{/encuentros}">
-                <i data-lucide="history" style="width: 18px; height: 18px;"></i> Encuentros
-            </a>
-            <a th:href="@{/posiciones}">
-                <i data-lucide="list-ordered" style="width: 18px; height: 18px;"></i> Posiciones
-            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item">
+                        <a th:href="@{/registro}" class="nav-link custom-nav-link d-flex align-items-center gap-2">
+                            <i data-lucide="plus-circle" width="18" height="18"></i> Registrar Partido
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/encuentros}" class="nav-link custom-nav-link d-flex align-items-center gap-2">
+                            <i data-lucide="history" width="18" height="18"></i> Encuentros
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/posiciones}" class="nav-link custom-nav-link d-flex align-items-center gap-2">
+                            <i data-lucide="list-ordered" width="18" height="18"></i> Posiciones
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
 
-    <main>
-        <div style="text-align: center; padding: 4rem 2rem 2rem 2rem; max-width: 800px; margin: 0 auto; animation: fadeIn 0.5s ease-out;">
-            <div style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
-                <div style="background: rgba(79, 70, 229, 0.1); padding: 1rem; border-radius: 50%; border: 1px solid rgba(79, 70, 229, 0.3);">
-                    <i data-lucide="trophy" style="width: 48px; height: 48px; color: var(--primary);"></i>
+    <!-- Main Content -->
+    <main class="flex-grow-1 position-relative">
+        <!-- Hero Section -->
+        <section class="hero-section text-center position-relative overflow-hidden py-5">
+            <div class="container position-relative z-1 py-5">
+                <div class="d-flex justify-content-center mb-4 fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="hero-icon-wrapper shadow-lg">
+                        <i data-lucide="trophy" class="hero-icon"></i>
+                    </div>
+                </div>
+                
+                <h1 class="display-3 fw-black text-uppercase text-white mb-3 fade-in-up" style="animation-delay: 0.2s; letter-spacing: -1px;">
+                    <span class="text-gradient">Gestiona tus Torneos</span><br>
+                    como un Profesional
+                </h1>
+                <p class="lead text-light opacity-75 mb-5 mx-auto fade-in-up" style="animation-delay: 0.3s; max-width: 700px;">
+                    La plataforma definitiva para llevar el control de tus ligas y torneos deportivos. Olvídate del papel y registra partidos, estadísticas y consulta tablas de posiciones dinámicas en segundos.
+                </p>
+                
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 fade-in-up" style="animation-delay: 0.4s;">
+                    <a th:href="@{/registro}" class="btn btn-primary btn-lg btn-sport shadow-lg px-5 py-3 fw-bold d-inline-flex align-items-center justify-content-center gap-2 rounded-pill">
+                        <i data-lucide="play" width="22" height="22"></i> Empezar Ahora
+                    </a>
+                    <a th:href="@{/posiciones}" class="btn btn-outline-light btn-lg btn-sport-outline px-5 py-3 fw-bold d-inline-flex align-items-center justify-content-center gap-2 rounded-pill">
+                        <i data-lucide="bar-chart-2" width="22" height="22"></i> Ver Tablas
+                    </a>
                 </div>
             </div>
-            
-            <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2;">
-                Gestión Deportiva<br>Simplificada
-            </h1>
-            <p style="color: var(--text-muted); font-size: 1.25rem; margin-bottom: 3rem; line-height: 1.6;">
-                La plataforma definitiva para llevar el control de tus ligas y torneos. Registra partidos y consulta tablas de posiciones dinámicas en segundos.
-            </p>
-            
-            <div style="display: flex; justify-content: center; gap: 1.5rem;">
-                <a th:href="@{/registro}" class="btn" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;">
-                    <i data-lucide="play"></i> Comenzar Ahora
-                </a>
-                <a th:href="@{/posiciones}" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;">
-                    <i data-lucide="bar-chart-2"></i> Ver Estadísticas
-                </a>
-            </div>
-        </div>
+            <!-- Decorative background elements -->
+            <div class="hero-bg-glow glow-1"></div>
+            <div class="hero-bg-glow glow-2"></div>
+        </section>
 
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i data-lucide="activity" style="width: 40px; height: 40px;"></i>
+        <!-- Features Section -->
+        <section class="features-section py-5 bg-darker position-relative z-1">
+            <div class="container py-5">
+                <div class="text-center mb-5 fade-in-up">
+                    <h2 class="fw-black text-white display-5">Potencia tus <span class="text-primary-accent">Ligas</span></h2>
+                    <p class="text-white-50">Herramientas diseñadas específicamente para organizadores deportivos.</p>
                 </div>
-                <h3>Resultados en Vivo</h3>
-                <p style="color: var(--text-muted); margin-top: 0.75rem; font-size: 0.95rem;">
-                    Registra los marcadores de tus encuentros al instante con una interfaz rápida e intuitiva.
-                </p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i data-lucide="medal" style="width: 40px; height: 40px;"></i>
+                
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 sport-card border-0 bg-glass text-center p-4">
+                            <div class="card-body">
+                                <div class="icon-box mb-4 mx-auto">
+                                    <i data-lucide="activity"></i>
+                                </div>
+                                <h3 class="card-title fw-bold text-white mb-3 h4">Resultados en Vivo</h3>
+                                <p class="card-text text-light opacity-75">
+                                    Registra los marcadores de tus encuentros al instante con una interfaz rápida e intuitiva.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 sport-card border-0 bg-glass text-center p-4">
+                            <div class="card-body">
+                                <div class="icon-box mb-4 mx-auto">
+                                    <i data-lucide="medal"></i>
+                                </div>
+                                <h3 class="card-title fw-bold text-white mb-3 h4">Tablas Automáticas</h3>
+                                <p class="card-text text-light opacity-75">
+                                    Las posiciones, puntos y diferencias de goles se calculan solas inmediatamente al terminar el partido.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 sport-card border-0 bg-glass text-center p-4">
+                            <div class="card-body">
+                                <div class="icon-box mb-4 mx-auto">
+                                    <i data-lucide="layers"></i>
+                                </div>
+                                <h3 class="card-title fw-bold text-white mb-3 h4">Múltiples Disciplinas</h3>
+                                <p class="card-text text-light opacity-75">
+                                    Soporte completo para Fútbol, Básquet y Vóley con reglas de puntuación específicas adaptadas a ti.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <h3>Tablas Automáticas</h3>
-                <p style="color: var(--text-muted); margin-top: 0.75rem; font-size: 0.95rem;">
-                    Las posiciones, puntos y diferencias de goles se calculan solas inmediatamente.
-                </p>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <i data-lucide="layers" style="width: 40px; height: 40px;"></i>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works-section py-5 position-relative z-1">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="fw-black text-white display-5">¿Cómo Funciona?</h2>
+                    <p class="text-white-50">En tres simples pasos tu liga estará digitalizada</p>
                 </div>
-                <h3>Múltiples Disciplinas</h3>
-                <p style="color: var(--text-muted); margin-top: 0.75rem; font-size: 0.95rem;">
-                    Soporte completo para Fútbol, Básquet y Vóley con reglas de puntuación específicas.
-                </p>
+                
+                <div class="row g-5 align-items-center justify-content-center">
+                    <div class="col-md-4 text-center step-card">
+                        <div class="step-number">1</div>
+                        <h4 class="fw-bold text-white mb-3">Registra Equipos</h4>
+                        <p class="text-light opacity-75">Crea los equipos participantes que se disputarán el campeonato en la liga.</p>
+                    </div>
+                    <div class="col-md-4 text-center step-card mt-md-5">
+                        <div class="step-number">2</div>
+                        <h4 class="fw-bold text-white mb-3">Anota Resultados</h4>
+                        <p class="text-light opacity-75">Ingresa al sistema, registra cada partido y el marcador final de forma ágil.</p>
+                    </div>
+                    <div class="col-md-4 text-center step-card">
+                        <div class="step-number">3</div>
+                        <h4 class="fw-bold text-white mb-3">Mira Posiciones</h4>
+                        <p class="text-light opacity-75">El sistema hará la magia, calculando estadísticas, puntos y liderazgos al instante.</p>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
     </main>
 
+    <!-- Footer -->
+    <footer class="sport-footer py-4 mt-auto">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <a th:href="@{/}" class="text-decoration-none d-inline-flex align-items-center gap-2 mb-2">
+                        <i data-lucide="activity" class="text-primary-accent" width="20" height="20"></i>
+                        <span class="fw-bolder text-white fs-5">SportsHub</span>
+                    </a>
+                    <p class="text-white-50 small mb-0">© 2026 SportsHub. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="d-flex gap-3 justify-content-center justify-content-md-end mb-2">
+                        <a href="#" class="footer-link"><i data-lucide="twitter" width="20" height="20"></i></a>
+                        <a href="#" class="footer-link"><i data-lucide="facebook" width="20" height="20"></i></a>
+                        <a href="#" class="footer-link"><i data-lucide="instagram" width="20" height="20"></i></a>
+                    </div>
+                    <p class="text-white-50 small mb-0">Gestión deportiva llevada al siguiente nivel.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // Initialize Lucide Icons
         lucide.createIcons();
     </script>
 </body>

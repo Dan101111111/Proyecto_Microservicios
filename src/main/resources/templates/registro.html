@@ -4,101 +4,183 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrar Partido - SportsHub</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body>
-    <nav>
-        <a th:href="@{/}" class="logo-link">
-            <div class="logo">SportsHub</div>
-        </a>
-        <div class="nav-links">
-            <a th:href="@{/registro}" style="color: #818cf8;">
-                <i data-lucide="plus-circle" style="width: 18px; height: 18px;"></i> Registrar Partido
+<body class="d-flex flex-column min-vh-100 bg-darker">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sport-navbar sticky-top shadow-sm">
+        <div class="container">
+            <a th:href="@{/}" class="navbar-brand d-flex align-items-center gap-2 logo-brand">
+                <i data-lucide="activity" class="text-primary-accent"></i>
+                <span class="fw-bolder">SportsHub</span>
             </a>
-            <a th:href="@{/encuentros}">
-                <i data-lucide="history" style="width: 18px; height: 18px;"></i> Encuentros
-            </a>
-            <a th:href="@{/posiciones}">
-                <i data-lucide="list-ordered" style="width: 18px; height: 18px;"></i> Posiciones
-            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item">
+                        <a th:href="@{/registro}" class="nav-link custom-nav-link d-flex align-items-center gap-2 active">
+                            <i data-lucide="plus-circle" width="18" height="18"></i> Registrar Partido
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/encuentros}" class="nav-link custom-nav-link d-flex align-items-center gap-2">
+                            <i data-lucide="history" width="18" height="18"></i> Encuentros
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/posiciones}" class="nav-link custom-nav-link d-flex align-items-center gap-2">
+                            <i data-lucide="list-ordered" width="18" height="18"></i> Posiciones
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
 
-    <main>
-        <div class="glass-card" style="max-width: 600px; margin: 0 auto;">
-            <h2>Registrar Nuevo Encuentro</h2>
-            
-            <div th:if="${param.exito}" class="alert">
-                ¡Encuentro registrado exitosamente!
+    <!-- Main Content -->
+    <main class="flex-grow-1 position-relative py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-xl-7">
+                    <!-- Form Card -->
+                    <div class="card bg-glass border-0 shadow-lg sport-card p-4 p-md-5 fade-in-up">
+                        <div class="text-center mb-4">
+                            <div class="icon-box mx-auto mb-3" style="width: 60px; height: 60px;">
+                                <i data-lucide="plus-circle" width="28" height="28"></i>
+                            </div>
+                            <h2 class="fw-black text-white h3 mb-2">Registrar Nuevo Encuentro</h2>
+                            <p class="text-white-50">Ingresa los detalles y marcadores del partido.</p>
+                        </div>
+                        
+                        <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show bg-success bg-opacity-10 border-success text-success d-flex align-items-center gap-2 mb-4" role="alert">
+                            <i data-lucide="check-circle" width="20" height="20"></i>
+                            <span th:text="${mensajeExito}">¡Encuentro registrado exitosamente!</span>
+                            <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        <div th:if="${mensajeError}" class="alert alert-danger alert-dismissible fade show bg-danger bg-opacity-10 border-danger text-danger d-flex align-items-center gap-2 mb-4" role="alert">
+                            <i data-lucide="alert-circle" width="20" height="20"></i>
+                            <span th:text="${mensajeError}">Error al registrar el encuentro.</span>
+                            <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                        <form th:action="@{/registro}" th:object="${encuentro}" method="post">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label for="deporte" class="form-label text-light fw-semibold">Deporte</label>
+                                    <select id="deporte" th:field="*{deporte}" class="form-select bg-dark text-white border-secondary" required>
+                                        <option th:each="dep : ${deportes}" 
+                                                th:value="${dep}" 
+                                                th:text="${dep}"></option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="fecha" class="form-label text-light fw-semibold">Fecha del Encuentro</label>
+                                    <input type="date" id="fecha" th:field="*{fecha}" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                            </div>
+
+                            <!-- Teams and Scores Section -->
+                            <div class="position-relative mt-5 pt-3 border-top border-secondary border-opacity-25">
+                                <!-- VS Badge centered -->
+                                <div class="position-absolute top-0 start-50 translate-middle">
+                                    <span class="badge rounded-pill bg-dark border border-primary text-primary-accent px-3 py-2 fw-black fs-6" style="box-shadow: 0 0 15px rgba(255, 69, 0, 0.3);">VS</span>
+                                </div>
+
+                                <div class="row g-4 mt-2">
+                                    <!-- Local Team -->
+                                    <div class="col-md-5">
+                                        <div class="p-3 bg-dark bg-opacity-50 rounded-3 border border-secondary border-opacity-25 h-100">
+                                            <h5 class="text-white text-center mb-3">Equipo Local</h5>
+                                            <div class="mb-3">
+                                                <select id="local" th:field="*{local}" class="form-select bg-dark text-white border-secondary" required>
+                                                    <option value="">Seleccione equipo...</option>
+                                                    <option th:each="equipo : ${equipos}" 
+                                                            th:value="${equipo.id}" 
+                                                            th:text="${equipo.nombre}"
+                                                            th:attr="data-deporte=${equipo.deporte}"></option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label for="golesLocal" class="form-label text-light fw-semibold mb-1" style="font-size: 0.85rem;">Anotaciones (Goles/Pts)</label>
+                                                <input type="number" id="golesLocal" th:field="*{golesLocal}" class="form-control bg-dark text-white border-secondary text-center" min="0" required placeholder="0">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Spacer for Desktop, Hidden on mobile -->
+                                    <div class="col-md-2 d-none d-md-flex align-items-center justify-content-center">
+                                        <!-- Keep empty to leave space for absolute VS badge -->
+                                    </div>
+
+                                    <!-- Visitante Team -->
+                                    <div class="col-md-5">
+                                        <div class="p-3 bg-dark bg-opacity-50 rounded-3 border border-secondary border-opacity-25 h-100">
+                                            <h5 class="text-white text-center mb-3">Equipo Visitante</h5>
+                                            <div class="mb-3">
+                                                <select id="visitante" th:field="*{visitante}" class="form-select bg-dark text-white border-secondary" required>
+                                                    <option value="">Seleccione equipo...</option>
+                                                    <option th:each="equipo : ${equipos}" 
+                                                            th:value="${equipo.id}" 
+                                                            th:text="${equipo.nombre}"
+                                                            th:attr="data-deporte=${equipo.deporte}"></option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label for="golesVisitante" class="form-label text-light fw-semibold mb-1" style="font-size: 0.85rem;">Anotaciones (Goles/Pts)</label>
+                                                <input type="number" id="golesVisitante" th:field="*{golesVisitante}" class="form-control bg-dark text-white border-secondary text-center" min="0" required placeholder="0">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 text-center">
+                                <button type="submit" class="btn btn-sport btn-lg w-100 py-3 rounded-pill fw-bold d-flex align-items-center justify-content-center gap-2">
+                                    <i data-lucide="save" width="20" height="20"></i> Guardar Resultado
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
-            
-            <div th:if="${param.error}" class="alert alert-error">
-                Error: El equipo local no puede ser igual al visitante.
-            </div>
-
-            <form th:action="@{/registro}" th:object="${encuentro}" method="post">
-                <div class="form-group">
-                    <label for="deporte">Deporte</label>
-                    <select id="deporte" th:field="*{deporte}" required>
-                        <option th:each="dep : ${deportes}" 
-                                th:value="${dep}" 
-                                th:text="${dep}"></option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="fecha">Fecha del Encuentro</label>
-                    <input type="date" id="fecha" th:field="*{fecha}" required>
-                </div>
-
-                <div style="display: flex; gap: 2rem; margin-top: 2rem;">
-                    <div style="flex: 1;">
-                        <div class="form-group">
-                            <label for="local">Equipo Local</label>
-                            <select id="local" th:field="*{local}" required>
-                                <option value="">Seleccione equipo...</option>
-                                <option th:each="equipo : ${equipos}" 
-                                        th:value="${equipo.id}" 
-                                        th:text="${equipo.nombre}"
-                                        th:attr="data-deporte=${equipo.deporte}"></option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="golesLocal">Anotaciones (Goles/Pts)</label>
-                            <input type="number" id="golesLocal" th:field="*{golesLocal}" min="0" required>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; align-items: center; font-weight: 700; color: var(--text-muted);">
-                        VS
-                    </div>
-
-                    <div style="flex: 1;">
-                        <div class="form-group">
-                            <label for="visitante">Equipo Visitante</label>
-                            <select id="visitante" th:field="*{visitante}" required>
-                                <option value="">Seleccione equipo...</option>
-                                <option th:each="equipo : ${equipos}" 
-                                        th:value="${equipo.id}" 
-                                        th:text="${equipo.nombre}"
-                                        th:attr="data-deporte=${equipo.deporte}"></option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="golesVisitante">Anotaciones (Goles/Pts)</label>
-                            <input type="number" id="golesVisitante" th:field="*{golesVisitante}" min="0" required>
-                        </div>
-                    </div>
-                </div>
-
-                <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Guardar Resultado</button>
-            </form>
         </div>
+        
+        <!-- Decorative Background Glows -->
+        <div class="hero-bg-glow glow-1" style="opacity: 0.1;"></div>
+        <div class="hero-bg-glow glow-2" style="opacity: 0.1;"></div>
     </main>
 
+    <!-- Footer -->
+    <footer class="sport-footer py-4 mt-auto">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <a th:href="@{/}" class="text-decoration-none d-inline-flex align-items-center gap-2 mb-2">
+                        <i data-lucide="activity" class="text-primary-accent" width="20" height="20"></i>
+                        <span class="fw-bolder text-white fs-5">SportsHub</span>
+                    </a>
+                    <p class="text-white-50 small mb-0">© 2026 SportsHub. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="text-white-50 small mb-0">Gestión deportiva llevada al siguiente nivel.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const deporteSelect = document.getElementById('deporte');
@@ -110,7 +192,6 @@
                 
                 [localSelect, visitanteSelect].forEach(select => {
                     const options = select.querySelectorAll('option');
-                    let firstVisible = false;
                     
                     options.forEach(option => {
                         if (option.value === "") {
@@ -134,7 +215,18 @@
             // Inicializar filtro al cargar la página
             filterEquipos();
         });
+        
+        // Initialize Lucide Icons
         lucide.createIcons();
+
+        // Auto-close alerts after 3.5 seconds
+        setTimeout(function() {
+            var alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alertNode) {
+                var alert = bootstrap.Alert.getInstance(alertNode) || new bootstrap.Alert(alertNode);
+                alert.close();
+            });
+        }, 3500);
     </script>
 </body>
 </html>

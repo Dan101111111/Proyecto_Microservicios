@@ -1,92 +1,47 @@
-:root {
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --bg-dark: #0f172a;
-    --bg-card: rgba(30, 41, 59, 0.7);
-    --text-light: #f8fafc;
-    --text-muted: #94a3b8;
-    --border: rgba(255, 255, 255, 0.1);
-}
+/* SportsHub Premium Custom CSS - Global & Bootstrap 5 Overrides */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
+:root {
+    /* Color Palette - Vibrant Sporty Theme */
+    --clr-bg-base: #0B0E14; /* Deep dark blue/black */
+    --clr-bg-surface: #151A22; 
+    --clr-primary: #FF4500; /* Vibrant Electric Orange */
+    --clr-primary-hover: #FF5E23;
+    --clr-primary-glow: rgba(255, 69, 0, 0.4);
+    --clr-secondary: #00E676; /* Neon Green */
+    --clr-accent: #00E5FF; /* Electric Cyan/Blue for Icons */
+    
+    --clr-text-main: #FFFFFF;
+    --clr-text-muted: #94A3B8;
+    
+    --clr-glass-bg: rgba(21, 26, 34, 0.6);
+    --clr-glass-border: rgba(255, 255, 255, 0.05);
+
+    /* Typography */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Outfit', sans-serif;
 }
 
 body {
-    background-color: var(--bg-dark);
-    color: var(--text-light);
+    background-color: var(--clr-bg-base);
+    color: var(--clr-text-main);
+    font-family: var(--font-body);
+    overflow-x: hidden;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background-image: 
-        radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
-        radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
-        radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
-    background-attachment: fixed;
 }
 
-nav {
-    padding: 1.5rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
 }
 
-.logo {
-    font-size: 1.5rem;
-    font-weight: 800;
-    background: linear-gradient(to right, #818cf8, #c084fc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.text-primary-accent {
+    color: var(--clr-primary) !important;
 }
 
-.nav-links a {
-    color: var(--text-light);
-    text-decoration: none;
-    margin-left: 2rem;
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-
-.nav-links a:hover {
-    color: #818cf8;
-}
-
-main {
-    flex: 1;
-    padding: 3rem 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    width: 100%;
-}
-
-.glass-card {
-    background: var(--bg-card);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    padding: 2.5rem;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-    animation: fadeIn 0.5s ease-out;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-h1, h2 {
-    margin-bottom: 1.5rem;
-    font-weight: 700;
-}
-
-/* Form Styles */
+/* ==========================================================================
+   GLOBAL UTILITIES & OLD CSS COMPATIBILITY
+   (Ensures other pages without Bootstrap still look good)
+   ========================================================================== */
+   
 .form-group {
     margin-bottom: 1.5rem;
 }
@@ -94,30 +49,49 @@ h1, h2 {
 label {
     display: block;
     margin-bottom: 0.5rem;
-    color: var(--text-muted);
+    color: var(--clr-text-muted);
     font-size: 0.9rem;
+    font-weight: 600;
 }
 
-select, input {
+select, input:not([type="checkbox"]):not([type="radio"]) {
     width: 100%;
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;
-    border: 1px solid var(--border);
-    background: rgba(15, 23, 42, 0.8);
-    color: var(--text-light);
+    border: 1px solid var(--clr-glass-border);
+    background: var(--clr-bg-surface);
+    color: var(--clr-text-main);
     font-size: 1rem;
     transition: all 0.3s ease;
+    color-scheme: dark;
 }
 
-select:focus, input:focus {
+/* Force dark mode for native popups on Bootstrap classes */
+.form-control.bg-dark, .form-select.bg-dark {
+    color-scheme: dark;
+}
+
+/* Fine-tune the native calendar icon contrast */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+select:focus, input:not([type="checkbox"]):not([type="radio"]):focus {
     outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 3px var(--clr-primary-glow);
 }
 
-.btn {
+/* Standard Buttons (used in other views) */
+.btn:not(.btn-sport):not(.btn-sport-outline):not(.btn-primary) {
     display: inline-block;
-    background: var(--primary);
+    background: linear-gradient(135deg, var(--clr-primary), #FF6B00);
     color: white;
     padding: 0.75rem 1.5rem;
     border-radius: 0.5rem;
@@ -126,46 +100,52 @@ select:focus, input:focus {
     cursor: pointer;
     transition: all 0.3s ease;
     text-decoration: none;
+    box-shadow: 0 4px 10px rgba(255, 69, 0, 0.2);
 }
 
-.btn:hover {
-    background: var(--primary-hover);
+.btn:not(.btn-sport):not(.btn-sport-outline):not(.btn-primary):hover {
+    background: linear-gradient(135deg, var(--clr-primary-hover), #FF8C00);
     transform: translateY(-2px);
-    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+    box-shadow: 0 8px 15px var(--clr-primary-glow);
+    color: white;
 }
 
 .btn-secondary {
-    background: transparent;
-    border: 1px solid var(--border);
+    background: transparent !important;
+    border: 1px solid var(--clr-glass-border) !important;
+    box-shadow: none !important;
 }
 
 .btn-secondary:hover {
-    background: rgba(255,255,255,0.1);
-    box-shadow: none;
+    background: rgba(255,255,255,0.05) !important;
 }
 
-/* Table Styles */
+/* Tables */
 table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 2rem;
+    background: var(--clr-glass-bg);
+    border-radius: 1rem;
+    overflow: hidden;
 }
 
 th, td {
-    padding: 1rem;
+    padding: 1.25rem 1rem;
     text-align: left;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--clr-glass-border);
 }
 
 th {
-    color: var(--text-muted);
+    color: var(--clr-text-muted);
     font-weight: 600;
     text-transform: uppercase;
     font-size: 0.8rem;
     letter-spacing: 0.05em;
+    background: rgba(0, 0, 0, 0.2);
 }
 
-tr:hover {
+tr:hover td {
     background: rgba(255, 255, 255, 0.02);
 }
 
@@ -176,66 +156,327 @@ tr:hover {
 }
 
 .score-input {
-    width: 80px;
+    width: 80px !important;
     text-align: center;
+    font-weight: bold;
 }
 
+/* Alerts */
 .alert {
-    padding: 1rem;
-    border-radius: 0.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
     margin-bottom: 1.5rem;
-    background: rgba(16, 185, 129, 0.2);
-    border: 1px solid rgba(16, 185, 129, 0.5);
-    color: #34d399;
+    background: rgba(0, 230, 118, 0.1);
+    border: 1px solid rgba(0, 230, 118, 0.3);
+    color: var(--clr-secondary);
+    font-weight: 500;
 }
 
 .alert-error {
-    background: rgba(239, 68, 68, 0.2);
-    border: 1px solid rgba(239, 68, 68, 0.5);
-    color: #f87171;
+    background: rgba(255, 69, 0, 0.1);
+    border: 1px solid rgba(255, 69, 0, 0.3);
+    color: #FF5E23;
 }
 
 .filters {
     display: flex;
     gap: 1rem;
     margin-bottom: 2rem;
+    flex-wrap: wrap;
 }
 
-.logo-link {
-    text-decoration: none;
+
+/* ==========================================================================
+   NEW HOMEPAGE STYLES (INDEX.HTML)
+   ========================================================================== */
+   
+/* Typography Utilities */
+.fw-black { font-weight: 900; }
+.text-gradient {
+    background: linear-gradient(135deg, var(--clr-primary), #FF8C00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.bg-darker { background-color: #07090D; }
+
+/* Navbar */
+.sport-navbar {
+    background-color: rgba(11, 14, 20, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--clr-glass-border);
+    padding: 1rem 0;
 }
 
-.features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-top: 4rem;
+.logo-brand {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    letter-spacing: -0.5px;
+    color: white !important;
 }
 
-.feature-card {
-    background: rgba(30, 41, 59, 0.4);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    padding: 2.5rem 1.5rem;
-    text-align: center;
-    transition: transform 0.3s ease, background 0.3s ease;
+.custom-nav-link {
+    color: var(--clr-text-muted) !important;
+    font-weight: 600;
+    padding: 0.5rem 1rem !important;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
 }
 
-.feature-card:hover {
-    transform: translateY(-5px);
-    background: rgba(30, 41, 59, 0.7);
+.custom-nav-link:hover, .custom-nav-link.active {
+    color: var(--clr-text-main) !important;
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
 }
 
-.feature-icon {
-    color: var(--primary);
-    margin-bottom: 1.5rem;
-    display: inline-flex;
+.custom-nav-link svg, .custom-nav-link i {
+    transition: color 0.3s ease;
+    color: var(--clr-text-muted);
+}
+.custom-nav-link:hover svg, .custom-nav-link:hover i {
+    color: var(--clr-primary);
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(circle at center, rgba(255,69,0,0.08) 0%, transparent 70%);
+}
+
+.hero-icon-wrapper {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, rgba(255,69,0,0.15), rgba(255,140,0,0.15));
+    border: 1px solid rgba(255,69,0,0.3);
+    border-radius: 50%;
+    display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 0 50px var(--clr-primary-glow);
 }
 
-.nav-links a {
-    display: inline-flex;
+.hero-icon {
+    width: 50px;
+    height: 50px;
+    color: var(--clr-primary);
+    stroke: var(--clr-primary);
+}
+
+/* Decorative Glows */
+.hero-bg-glow {
+    position: absolute;
+    width: 50vw;
+    height: 50vw;
+    max-width: 600px;
+    max-height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 0;
+    opacity: 0.2;
+}
+.glow-1 {
+    top: -20%;
+    left: -10%;
+    background: var(--clr-primary);
+}
+.glow-2 {
+    bottom: -20%;
+    right: -10%;
+    background: var(--clr-accent); 
+}
+
+/* Buttons for Hero */
+.btn-sport {
+    background: linear-gradient(135deg, var(--clr-primary), #FF6B00);
+    border: none;
+    color: white !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px -5px var(--clr-primary-glow);
+}
+.btn-sport:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 15px 30px -5px var(--clr-primary-glow);
+    background: linear-gradient(135deg, var(--clr-primary-hover), #FF8C00);
+}
+
+.btn-sport-outline {
+    border: 2px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: white !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+.btn-sport-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.5);
+    transform: translateY(-4px);
+}
+
+/* Feature Cards & Neon Icons */
+.bg-glass {
+    background: var(--clr-glass-bg);
+    border: 1px solid var(--clr-glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.sport-card {
+    border-radius: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+    position: relative;
+}
+
+.sport-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--clr-accent), #00B8D4);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.sport-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    background: rgba(30, 36, 46, 0.8);
+}
+
+.sport-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* ICON BOX - UPDATED CONTRAST */
+.icon-box {
+    width: 80px;
+    height: 80px;
+    /* Electric cyan/blue tinted background for better contrast */
+    background: rgba(0, 229, 255, 0.08);
+    border-radius: 1.25rem;
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    /* Soft cyan border */
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 20px rgba(0, 229, 255, 0.15);
+}
+
+.icon-box svg, .icon-box i {
+    width: 36px;
+    height: 36px;
+    /* Brilliant cyan for icons to pop on dark bg */
+    color: var(--clr-accent);
+    stroke: var(--clr-accent);
+    filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.6));
+    transition: all 0.4s ease;
+}
+
+.sport-card:hover .icon-box {
+    background: rgba(0, 229, 255, 0.2);
+    border-color: rgba(0, 229, 255, 0.5);
+    transform: scale(1.1) rotate(8deg);
+    box-shadow: 0 10px 25px rgba(0, 229, 255, 0.3);
+}
+
+.sport-card:hover .icon-box svg, .sport-card:hover .icon-box i {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.9));
+}
+
+/* How It Works Section */
+.how-it-works-section {
+    background: linear-gradient(180deg, #07090D 0%, #0B0E14 100%);
+}
+
+.step-card {
+    padding: 2rem;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--clr-primary), #FF8C00);
+    color: white;
+    font-size: 1.75rem;
+    font-weight: 900;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    box-shadow: 0 10px 20px rgba(255, 69, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Footer */
+.sport-footer {
+    background-color: #07090D;
+    border-top: 1px solid var(--clr-glass-border);
+}
+
+.footer-link {
+    color: var(--clr-text-muted);
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: var(--clr-primary);
+}
+
+/* Animations */
+.fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Table Headers */
+.table-header-spacing {
+    letter-spacing: 1.5px;
+}
+
+/* Dynamic Sports Badges */
+.badge-futbol {
+    background-color: rgba(40, 167, 69, 0.15) !important;
+    color: #28a745 !important;
+    border: 1px solid rgba(40, 167, 69, 0.3) !important;
+}
+.badge-basquet {
+    background-color: rgba(253, 126, 20, 0.15) !important;
+    color: #fd7e14 !important;
+    border: 1px solid rgba(253, 126, 20, 0.3) !important;
+}
+.badge-voley {
+    background-color: rgba(0, 123, 255, 0.15) !important;
+    color: #0d6efd !important;
+    border: 1px solid rgba(0, 123, 255, 0.3) !important;
+}
+.badge-tenis {
+    background-color: rgba(255, 193, 7, 0.15) !important;
+    color: #ffc107 !important;
+    border: 1px solid rgba(255, 193, 7, 0.3) !important;
 }

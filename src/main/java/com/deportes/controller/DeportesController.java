@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 
@@ -39,13 +40,19 @@ public class DeportesController {
     }
 
     @PostMapping("/registro")
-    public String registrarEncuentro(@ModelAttribute Encuentro encuentro) {
-        if(encuentro.getLocal().getId().equals(encuentro.getVisitante().getId())) {
-            // No se puede jugar contra sí mismo
-            return "redirect:/registro?error";
+    public String registrarEncuentro(@ModelAttribute Encuentro encuentro, RedirectAttributes redirectAttributes) {
+        try {
+            if(encuentro.getLocal().getId().equals(encuentro.getVisitante().getId())) {
+                // No se puede jugar contra sí mismo
+                redirectAttributes.addFlashAttribute("mensajeError", "Error al registrar el encuentro.");
+                return "redirect:/registro";
+            }
+            deportesService.registrarEncuentro(encuentro);
+            redirectAttributes.addFlashAttribute("mensajeExito", "¡Encuentro registrado correctamente!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensajeError", "Error al registrar el encuentro.");
         }
-        deportesService.registrarEncuentro(encuentro);
-        return "redirect:/registro?exito";
+        return "redirect:/registro";
     }
 
     @GetMapping("/posiciones")
